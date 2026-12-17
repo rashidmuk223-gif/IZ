@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İZ — İZ FM</title><link rel="stylesheet" href="style.css?v=quiet2">
+<script defer src="script.js?v=quiet2"></script>
+<script defer src="records.js?v=quiet2"></script>
+<script defer src="radio.js?v=quiet2"></script></head>
+<body class="room-radio"><a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="index.html" aria-label="İZ home">İZ</a><button id="menu" hidden aria-expanded="false" aria-controls="mainNav">Menu ☰</button>
+<nav aria-label="Main" id="mainNav"><a href="index.html">Home</a><a href="collection.html">Collection</a><a href="radio.html" aria-current="page">İZ FM</a><a href="reading.html">Reading Room</a><a href="letters.html">Post Office</a><a href="elsewhere.html">Elsewhere</a><a href="about.html">About</a></nav><span id="badge" role="status">Audio off</span></header>
+<main id="main" tabindex="-1">
+<section class="broadcast">
+<div class="mast"><h1>İZ FM<span>✳</span></h1><p>World receiver<br>İstanbul · Model 26</p></div>
+<div class="receiver" hidden>
+<div class="rTop"><b>İZ <i>International</i></b><span>WORLD BAND &nbsp; / &nbsp; 26</span><output id="signal" role="status">Off</output></div>
+<div class="cabinet">
+<div class="grille" aria-hidden="true"><span>İZ</span></div>
+<div class="screen">
+<div class="glass"><div id="position"></div><div><h2 id="current"></h2><p id="city"></p><p id="format"></p></div></div>
+<label for="dial">International station index</label>
+<div class="rail"><div class="numbers" aria-hidden="true"><span>01</span><span>08</span><span>15</span><span>22</span><span>29</span><span>36</span><span>43</span></div>
+<input type="range" id="dial" min="1" max="43" value="1" step="1" autocomplete="off"></div>
+</div></div>
+<div class="hardware">
+<div class="powerwell"><button id="listen" role="switch" aria-checked="false" aria-label="Receiver power"><span class="rocker" aria-hidden="true"><b>I</b><b>O</b></span></button><span>Power</span></div>
+<div class="wheel"><div class="rotor" id="volumeKnob" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="65"></div><span>Vol <output id="percent">65%</output></span></div>
+<div class="bank">
+<div class="bankTitle">Station memory</div>
+<div class="keys" role="group" aria-label="Favourite stations"></div>
+<div class="function"><button id="store" aria-pressed="false">Store</button><button id="mute" aria-pressed="false">Mute</button><button id="undo" disabled>↶ Return</button></div>
+</div>
+<div class="wheel large"><div class="rotor" id="tuneKnob" role="slider" tabindex="0" aria-label="Station tuning" aria-valuemin="1" aria-valuemax="43" aria-valuenow="1"></div><span>Tuning</span></div>
+</div>
+<div class="lower"><div class="stepper"><button id="backward" aria-label="Previous station">−</button><button id="forward" aria-label="Next station">+</button></div><button id="away">✳ Somewhere Else</button><p id="hint" role="status">Flip Power to listen. Leaving this page stops playback.</p></div>
+</div>
+
+<noscript>Live tuning needs JavaScript. The offline records below have their own controls.</noscript>
+<details id="stations" class="stations"><summary>Station directory · 43</summary><p>Choose a station to play it immediately.</p>
+<div class="searches" hidden><label>Search stations<input id="query" type="search" placeholder="Try jazz or Arabic"></label><label>Country<select id="country"><option value="">All countries</option></select></label><label>Language / format<select id="language"><option value="">All languages</option></select></label><button id="reset">Reset</button></div>
+<p id="found" role="status"></p><div class="choices"><button disabled class="preset" data-name="TRT FM" data-country="Türkiye" data-city="Ankara" data-language="Turkish" data-genre="Pop &amp; conversation" data-src="https://trt.radyotvonline.net/trtfm"><b>01 / TRT FM</b> Türkiye Ankara <span>Turkish · Pop &amp; conversation</span></button>
+<button disabled class="preset" data-name="TRT Radyo 1" data-country="Türkiye" data-city="Ankara" data-language="Turkish" data-genre="News &amp; culture" data-src="https://trt.radyotvonline.net/trt1"><b>02 / TRT Radyo 1</b> Türkiye Ankara <span>Turkish · News &amp; culture</span></button>
+<button disabled class="preset" data-name="Radyo Karadeniz" data-country="Türkiye" data-city="Rize" data-language="Turkish" data-genre="Black Sea music" data-src="https://radyomar.80.yayin.com.tr/;"><b>03 / Radyo Karadeniz</b> Türkiye Rize <span>Turkish · Black Sea music</span></button>
+<button disabled class="preset" data-name="Radyo Seymen" data-country="Türkiye" data-city="" data-language="Turkish" data-genre="Folk &amp; dance" data-src="https://yayin.radyoseymen.com.tr:1070/stream"><b>04 / Radyo Seymen</b> Türkiye  <span>Turkish · Folk &amp; dance</span></button>
+<button disabled class="preset" data-name="Radyo Fenomen" data-country="Türkiye" data-city="İstanbul" data-language="Turkish" data-genre="Pop" data-src="https://live.radyofenomen.com/fenomen/128/icecast.audio"><b>05 / Radyo Fenomen</b> Türkiye İstanbul <span>Turkish · Pop</span></button>
+<button disabled class="preset" data-name="Alem FM" data-country="Türkiye" data-city="İstanbul" data-language="Turkish" data-genre="Music &amp; talk" data-src="https://turkmedya.radyotvonline.net/alemfmaac"><b>06 / Alem FM</b> Türkiye İstanbul <span>Turkish · Music &amp; talk</span></button>
+<button disabled class="preset" data-name="Sumer FM" data-country="Iraq" data-city="Baghdad" data-language="Arabic" data-genre="Music &amp; talk" data-src="https://l3.itworkscdn.net/itwaudio/9012/stream"><b>07 / Sumer FM</b> Iraq Baghdad <span>Arabic · Music &amp; talk</span></button>
+<button disabled class="preset" data-name="Alif Alif FM" data-country="Saudi Arabia" data-city="" data-language="Arabic" data-genre="Music &amp; talk" data-src="https://alifalifjobs.com/radio/8000/AlifAlifLive.mp3"><b>08 / Alif Alif FM</b> Saudi Arabia  <span>Arabic · Music &amp; talk</span></button>
+<button disabled class="preset" data-name="Voice of Lebanon" data-country="Lebanon" data-city="Beirut" data-language="Arabic" data-genre="News &amp; talk" data-src="https://l3.itworkscdn.net/itwaudio/9054/stream"><b>09 / Voice of Lebanon</b> Lebanon Beirut <span>Arabic · News &amp; talk</span></button>
+<button disabled class="preset" data-name="Radio Liban Libre" data-country="Lebanon" data-city="" data-language="Arabic" data-genre="Local programming" data-src="https://edge.mixlr.com/channel/qtqeb"><b>10 / Radio Liban Libre</b> Lebanon  <span>Arabic · Local programming</span></button>
+<button disabled class="preset" data-name="Diwan FM" data-country="Tunisia" data-city="Sfax" data-language="Arabic" data-genre="News &amp; sport" data-src="https://streaming.diwanfm.net/stream"><b>11 / Diwan FM</b> Tunisia Sfax <span>Arabic · News &amp; sport</span></button>
+<button disabled class="preset" data-name="Chaîne 1" data-country="Algeria" data-city="Algiers" data-language="Arabic" data-genre="News &amp; culture" data-src="https://webradio1.tda.dz:8001/Chaine1_64K.mp3"><b>12 / Chaîne 1</b> Algeria Algiers <span>Arabic · News &amp; culture</span></button>
+<button disabled class="preset" data-name="Chaîne 3" data-country="Algeria" data-city="Algiers" data-language="French" data-genre="News &amp; music" data-src="https://webradio1.tda.dz:8001/Chaine3_64K.mp3"><b>13 / Chaîne 3</b> Algeria Algiers <span>French · News &amp; music</span></button>
+<button disabled class="preset" data-name="Jil FM" data-country="Algeria" data-city="Algiers" data-language="Arabic / French" data-genre="Youth &amp; music" data-src="https://webradio1.tda.dz:8001/Jeunesse_64K.mp3"><b>14 / Jil FM</b> Algeria Algiers <span>Arabic / French · Youth &amp; music</span></button>
+<button disabled class="preset" data-name="Aswat" data-country="Morocco" data-city="Casablanca" data-language="Moroccan Arabic" data-genre="Talk &amp; music" data-src="https://broadcast.ice.infomaniak.ch/aswat-high.mp3"><b>15 / Aswat</b> Morocco Casablanca <span>Moroccan Arabic · Talk &amp; music</span></button>
+<button disabled class="preset" data-name="Hit Radio" data-country="Morocco" data-city="" data-language="Arabic / French" data-genre="Pop" data-src="https://hitradio-maroc.ice.infomaniak.ch/hitradio-maroc-128.mp3"><b>16 / Hit Radio</b> Morocco  <span>Arabic / French · Pop</span></button>
+<button disabled class="preset" data-name="Radio Mars" data-country="Morocco" data-city="Casablanca" data-language="Moroccan Arabic" data-genre="Sport" data-src="https://radiomars.ice.infomaniak.ch/radiomars-128.mp3"><b>17 / Radio Mars</b> Morocco Casablanca <span>Moroccan Arabic · Sport</span></button>
+<button disabled class="preset" data-name="Kameme FM" data-country="Kenya" data-city="Nairobi" data-language="Kikuyu" data-genre="Music &amp; talk" data-src="https://kamemefm-atunwadigital.streamguys1.com/kamemefm"><b>18 / Kameme FM</b> Kenya Nairobi <span>Kikuyu · Music &amp; talk</span></button>
+<button disabled class="preset" data-name="Lesedi FM" data-country="South Africa" data-city="" data-language="Sesotho" data-genre="Music &amp; talk" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/LESEDIAAC_SC"><b>19 / Lesedi FM</b> South Africa  <span>Sesotho · Music &amp; talk</span></button>
+<button disabled class="preset" data-name="Radio Pakistan" data-country="Pakistan" data-city="Islamabad" data-language="Urdu" data-genre="Public radio" data-src="https://whmsonic.radio.gov.pk:7003/stream"><b>20 / Radio Pakistan</b> Pakistan Islamabad <span>Urdu · Public radio</span></button>
+<button disabled class="preset" data-name="News Radio India" data-country="India" data-city="" data-language="Hindi" data-genre="News" data-src="https://a2.asurahosting.com:8160/radio.mp3"><b>21 / News Radio India</b> India  <span>Hindi · News</span></button>
+<button disabled class="preset" data-name="Prambors" data-country="Indonesia" data-city="Jakarta" data-language="Indonesian" data-genre="Pop" data-src="https://stream.rcs.revma.com/h77wwp48kxcwv"><b>22 / Prambors</b> Indonesia Jakarta <span>Indonesian · Pop</span></button>
+<button disabled class="preset" data-name="988" data-country="Malaysia" data-city="" data-language="Mandarin" data-genre="Music &amp; talk" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/988_FMAAC.aac"><b>23 / 988</b> Malaysia  <span>Mandarin · Music &amp; talk</span></button>
+<button disabled class="preset" data-name="Chili Radio" data-country="Thailand" data-city="Chiang Mai" data-language="English" data-genre="Classic hits" data-src="https://stream.chiliradio.app/chiliclassics"><b>24 / Chili Radio</b> Thailand Chiang Mai <span>English · Classic hits</span></button>
+<button disabled class="preset" data-name="BCC News" data-country="Taiwan" data-city="Taipei" data-language="Mandarin" data-genre="News" data-src="https://n03.rcs.revma.com/78fm9wyy2tzuv"><b>25 / BCC News</b> Taiwan Taipei <span>Mandarin · News</span></button>
+<button disabled class="preset" data-name="NFRS" data-country="Japan" data-city="Osaka" data-language="Japanese" data-genre="Independent pop" data-src="https://stream2.rcast.net/70945"><b>26 / NFRS</b> Japan Osaka <span>Japanese · Independent pop</span></button>
+<button disabled class="preset" data-name="Mix FM" data-country="Brazil" data-city="São Paulo" data-language="Portuguese" data-genre="Pop" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/MIXFM_SAOPAULOAAC.aac"><b>27 / Mix FM</b> Brazil São Paulo <span>Portuguese · Pop</span></button>
+<button disabled class="preset" data-name="CBN" data-country="Brazil" data-city="São Paulo" data-language="Portuguese" data-genre="News" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/CBN_SPAAC.aac"><b>28 / CBN</b> Brazil São Paulo <span>Portuguese · News</span></button>
+<button disabled class="preset" data-name="80 Hits Brasil" data-country="Brazil" data-city="" data-language="Portuguese" data-genre="Eighties" data-src="https://stm5.painelcast.com:7662/stream"><b>29 / 80 Hits Brasil</b> Brazil  <span>Portuguese · Eighties</span></button>
+<button disabled class="preset" data-name="Rock &amp; Pop" data-country="Argentina" data-city="Buenos Aires" data-language="Spanish" data-genre="Rock" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/ROCKANDPOPAAC.aac"><b>30 / Rock &amp; Pop</b> Argentina Buenos Aires <span>Spanish · Rock</span></button>
+<button disabled class="preset" data-name="La 100" data-country="Argentina" data-city="Buenos Aires" data-language="Spanish" data-genre="Pop &amp; talk" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/FM999_56.mp3"><b>31 / La 100</b> Argentina Buenos Aires <span>Spanish · Pop &amp; talk</span></button>
+<button disabled class="preset" data-name="Pepper" data-country="Greece" data-city="Athens" data-language="Greek" data-genre="Alternative music" data-src="https://stream.radiojar.com/pepper"><b>32 / Pepper</b> Greece Athens <span>Greek · Alternative music</span></button>
+<button disabled class="preset" data-name="Radio Sportiva" data-country="Italy" data-city="" data-language="Italian" data-genre="Sport" data-src="https://sportiva.inmystream.it/stream/sportiva"><b>33 / Radio Sportiva</b> Italy  <span>Italian · Sport</span></button>
+<button disabled class="preset" data-name="Radio 70 80 90" data-country="Italy" data-city="" data-language="Italian" data-genre="Oldies" data-src="https://rblive.it:8170/radio.mp3"><b>34 / Radio 70 80 90</b> Italy  <span>Italian · Oldies</span></button>
+<button disabled class="preset" data-name="RAC+1" data-country="Spain" data-city="Barcelona" data-language="Catalan" data-genre="Sport &amp; talk" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/RAC_MES_1.mp3"><b>35 / RAC+1</b> Spain Barcelona <span>Catalan · Sport &amp; talk</span></button>
+<button disabled class="preset" data-name="Cadena SER" data-country="Spain" data-city="Madrid" data-language="Spanish" data-genre="News &amp; talk" data-src="https://playerservices.streamtheworld.com/api/livestream-redirect/SER_MAS_MADRID.mp3"><b>36 / Cadena SER</b> Spain Madrid <span>Spanish · News &amp; talk</span></button>
+<button disabled class="preset" data-name="Jazz Radio" data-country="France" data-city="Lyon" data-language="French" data-genre="Jazz &amp; soul" data-src="https://jazzradio.ice.infomaniak.ch/jazzradio-high.aac?i=84509"><b>37 / Jazz Radio</b> France Lyon <span>French · Jazz &amp; soul</span></button>
+<button disabled class="preset" data-name="Radio Swiss Jazz" data-country="Switzerland" data-city="" data-language="Instrumental / vocals" data-genre="Jazz" data-src="https://stream.srg-ssr.ch/srgssr/rsj/aac/192"><b>38 / Radio Swiss Jazz</b> Switzerland  <span>Instrumental / vocals · Jazz</span></button>
+<button disabled class="preset" data-name="Intense Radio" data-country="Netherlands" data-city="" data-language="Music-led" data-genre="House &amp; trance" data-src="https://secure.live-streams.nl/main"><b>39 / Intense Radio</b> Netherlands  <span>Music-led · House &amp; trance</span></button>
+<button disabled class="preset" data-name="Radio 105" data-country="Italy" data-city="Milan" data-language="Italian" data-genre="Pop & talk" data-src="https://icecast.unitedradio.it/Radio105.mp3"><b>40 / Radio 105</b> Italy Milan <span>Italian · Pop & talk</span></button>
+<button disabled class="preset" data-name="Smooth Chill" data-country="United Kingdom" data-city="London" data-language="English" data-genre="Downtempo" data-src="https://media-ssl.musicradio.com/ChillMP3"><b>41 / Smooth Chill</b> United Kingdom London <span>English · Downtempo</span></button>
+<button disabled class="preset" data-name="Virgin Radio Italia" data-country="Italy" data-city="Milan" data-language="Italian" data-genre="Rock" data-src="https://icy.unitedradio.it/Virgin.mp3"><b>42 / Virgin Radio Italia</b> Italy Milan <span>Italian · Rock</span></button>
+<button disabled class="preset" data-name="Cool FM 96.9" data-country="Nigeria" data-city="Lagos" data-language="English" data-genre="Hits" data-src="https://coolfmlagos969-atunwadigital.streamguys1.com/coolfmlagos969"><b>43 / Cool FM 96.9</b> Nigeria Lagos <span>English · Hits</span></button>
+</div></details>
+<a class="jump" href="#offline">No connection? Play museum records ↓</a></section>
+<section class="ink"><small>Separate guest player / Anti Radio</small><h2>Baku, Azerbaijan</h2>
+<p>Anti Radio · electronic music. Connecting loads the station’s official player. Press play there to listen. Internet required.</p>
+<button id="connect" hidden>Connect to Anti Radio</button><p id="status" role="status"></p><div id="live"></div>
+<template><iframe src="https://antiradio.net/radio-widget/?layout=bar&amp;theme=dark&amp;accent=ff2e88" width="100%" height="84" style="border:0;display:block;max-width:100%" title="Anti Radio – live player" loading="lazy"></iframe></template>
+<p>If the station stalls or stays silent, disconnect and use the offline records below.</p><noscript>Live radio needs JavaScript.</noscript></section>
+<section class="split red" id="offline"><div><small>Offline / A + B</small><h2>Museum records</h2><p>Two scores for the same room. Starting a record disconnects the station.</p></div>
+<section class="deck" aria-label="İZ FM museum records">
+<div class="row"><strong>İZ <i>FM</i></strong><small>Museum records</small></div>
+<audio controls preload="metadata" src="AirportLounge.mp3"></audio>
+<div class="mechanism" hidden>
+<div class="readout">
+<div class="row"><output id="state" role="status">Ready</output><span id="elapsed">0:00</span></div>
+<label for="record">Select record</label>
+<select id="record"><option value="AirportLounge.mp3">01 / Airport Lounge</option><option value="DarkWalk.mp3">02 / Dark Walk</option></select>
+<input id="seek" aria-label="Playback position" type="range" min="0" step="0.1" value="0" disabled>
+</div>
+<div class="transport">
+<button id="motor" role="switch" aria-label="Record playback" aria-checked="false"><span class="rocker" aria-hidden="true"><b>I</b><b>O</b></span><span id="action">Play</span></button>
+<button id="prev" aria-label="Previous record">Ⅰ◀</button><button id="next" aria-label="Next record">▶Ⅰ</button>
+<button id="quiet" aria-pressed="false">Mute</button></div>
+<label for="sound">Volume</label><input id="sound" type="range" min="0" max="100" value="70">
+</div>
+<p>Playback stops when you leave this page.</p>
+<p>Both recordings by Kevin MacLeod · incompetech.com<br>CC BY 4.0 · creativecommons.org/licenses/by/4.0/</p>
+<noscript>Second record · Dark Walk<audio controls src="DarkWalk.mp3"></audio></noscript></section></section>
+<section class="paper"><small>Sleeve notes / Offline</small><h2>Side A &amp; side B</h2><p><b>Airport Lounge</b> · Electric piano and vibraphone over a light jazz beat. Listen for the spaces between the notes.</p><p><b>Dark Walk</b> · Piano, organ and strings. A short figure keeps coming back with uncomfortable neighbours.</p></section>
+<section class="green" id="records"><small>Spotify / External playlists · New tabs</small><h2>Three walks, three speeds</h2><p>These playlists belong to their curators. Spotify may ask you to sign in. The two museum records above stay available offline.</p><div class="record"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/37i9dQZF1DX9bvVeeesP1m">Anadolu Rock ↗</a><div><small>Spotify</small><p>For a steep street. Follow the electric guitar and see where the folk melody comes back in.</p></div></div><div class="record"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/1mZ3pZMBGmXHewwjrjyvPX">Ebo Taylor and his love for Highlife music ↗</a><div><small>Músicas Sospechosas</small><p>For the long way home. Try following one guitar line through the others, then start again with the bass.</p></div></div><div class="record"><a target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/playlist/37i9dQZF1DX4sWSpwq3LiO">Peaceful Piano ↗</a><div><small>Spotify</small><p>For the walk from your desk to the kettle. Leave a page open in the Reading Room.</p></div></div></section>
+<section class="yellow"><small>Next stop</small><br><a class="go" href="reading.html">Read about walking in company →</a></section>
+</main>
+<footer><strong>İZ ✳</strong><p>Rashid &amp; Talha · İstanbul, Türkiye<br>The Analogue World · Independent cultural space</p>
+</footer>
+</body>
+</html>
